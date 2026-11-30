@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portafolio académico de Jharlin Guzman Herrera y juego Número Secreto.">
+<title>Jharlin Guzman Herrera | Portafolio</title>
+<link rel="stylesheet" href="estilos.css">
+<script src="juego.js" defer></script>
+</head>
+<body>
+<header class="barra">
+  <nav class="contenedor" aria-label="Navegación principal">
+    <a class="marca" href="#inicio">JG<span>.</span></a>
+    <div class="menu"><a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a></div>
+  </nav>
+</header>
+<main class="contenedor">
+  <section id="inicio" class="portada" aria-labelledby="nombre">
+    <div>
+      <p class="etiqueta">Portafolio académico</p>
+      <h1 id="nombre">Jharlin Guzman Herrera<span>.</span></h1>
+      <p class="intro">Proyectos de Tecnología y Servicios de Internet</p>
+      <p class="matricula">Matrícula · 19-MISN-2-019</p>
+      <a class="boton" href="#proyectos">Ver mis proyectos</a>
+    </div>
+    <img class="retrato" src="foto.jpg" alt="Retrato de Jharlin Guzman Herrera">
+  </section>
+  <section id="sobre-mi" class="perfil">
+    <h2>Sobre mí</h2>
+    <p>En este portafolio presento mi trabajo para la asignatura Tecnología y Servicios de Internet. En el proyecto final practiqué la organización de contenido con HTML, el diseño adaptable con CSS y la programación de interacciones con JavaScript.</p>
+  </section>
+  <section id="proyectos" class="proyectos">
+    <h2>Mis proyectos</h2>
+    <div class="rejilla">
+      <article class="tarjeta">
+        <p class="etiqueta">Examen parcial</p><h3>Blog del parcial</h3>
+        <p class="suave">Blog realizado para el examen parcial de la asignatura.</p>
+        <!-- Sustituye el aviso por <a class="boton secundario" href="URL_DEL_BLOG">Ver blog</a> -->
+        <p class="nota">Enlace del blog pendiente</p>
+      </article>
+      <article class="tarjeta">
+        <p class="etiqueta">Proyecto final</p><h3>Número Secreto</h3>
+        <p class="suave">Adivina un número del 1 al 10. Tienes tres intentos y una pista después de cada fallo.</p>
+        <a class="boton secundario" href="#juego">Jugar</a>
+      </article>
+    </div>
+    <article id="juego" class="juego" aria-labelledby="titulo-juego">
+      <div class="panel">
+        <h3 id="titulo-juego">Número Secreto</h3>
+        <p class="suave" id="reglas">Escribe un número entero del 1 al 10.</p>
+        <form id="formulario" novalidate>
+          <label for="numero">Tu número</label>
+          <div class="entrada">
+            <input id="numero" type="number" inputmode="numeric" min="1" max="10" step="1" placeholder="1–10" aria-describedby="reglas mensaje">
+            <button id="adivinar" class="boton" type="submit">Adivinar</button>
+          </div>
+        </form>
+        <p id="mensaje" class="mensaje" role="status" aria-atomic="true"></p>
+        <button id="reiniciar" class="boton secundario" type="button">Nueva partida</button>
+      </div>
+      <aside class="marcador" aria-label="Marcador del juego">
+        <div class="suave">Intentos restantes</div>
+        <div id="restantes" class="contador">3</div>
+        <div class="suave">Números ingresados</div>
+        <p id="historial">Aún no hay intentos.</p>
+      </aside>
+    </article>
+  </section>
+</main>
+<footer class="contenedor">Jharlin Guzman Herrera · Tecnología y Servicios de Internet</footer>
+</body>
+</html>

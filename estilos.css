@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --fondo: #0e1514;
+  --panel: #172321;
+  --letra: #f2f7ef;
+  --suave: #b9c9c0;
+  --acento: #c0f474;
+  --borde: #344943;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--letra); background: var(--fondo); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 4px; }
+.contenedor { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+.barra { border-bottom: 1px solid var(--borde); }
+nav, .menu { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 2rem); flex-wrap: wrap; }
+nav { min-height: 4.25rem; justify-content: space-between; }
+nav a { text-decoration: none; padding-block: .45rem; }
+nav a:hover { color: var(--acento); }
+.marca { font-weight: 850; font-size: 1.65rem; letter-spacing: -.08em; }
+.marca span, h1 span, .etiqueta { color: var(--acento); }
+.portada { display: grid; grid-template-columns: 1.65fr 1fr; align-items: center; gap: 3rem; padding-block: clamp(2.8rem, 7vw, 6rem); }
+.etiqueta { font-size: .875rem; font-weight: 730; text-transform: uppercase; letter-spacing: .11em; }
+h1, h2, h3 { line-height: 1.04; letter-spacing: -.045em; margin: 0; }
+h1 { font-size: clamp(2.85rem, 7vw, 5.8rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.intro { font-size: 1.22rem; }
+.suave, .intro, .matricula, footer { color: var(--suave); }
+.matricula { margin-bottom: 1.4rem; }
+.retrato {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 44%;
+  border: 1px solid var(--borde);
+  border-radius: 1.25rem;
+}
+.perfil { border-block: 1px solid var(--borde); padding-block: 2.25rem; display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2rem; }
+.perfil p { margin: 0; color: var(--suave); }
+.proyectos { padding-block: 2.8rem; }
+.rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1.25rem; }
+.tarjeta, .juego { border: 1px solid var(--borde); background: var(--panel); border-radius: 1.15rem; }
+.tarjeta { padding: 1.4rem; }
+.tarjeta > :first-child { margin-top: 0; }
+.nota { color: var(--suave); font-size: .9rem; }
+.juego { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; padding: clamp(1rem, 4vw, 2.2rem); }
+.marcador { background: #111a18; border: 1px solid var(--borde); border-radius: 1rem; padding: 1rem 1.25rem; }
+.contador { font-weight: 820; color: var(--acento); font-size: 3.2rem; line-height: 1.25; margin-bottom: 1rem; }
+#historial { margin-bottom: 0; overflow-wrap: anywhere; }
+label { display: block; margin-bottom: .35rem; }
+.entrada { display: flex; gap: .65rem; }
+input, .boton { font: inherit; border-radius: .65rem; min-height: 2.85rem; }
+input { width: 7rem; min-width: 0; padding: .45rem .7rem; color: var(--letra); background: #111a18; border: 1px solid #6d8177; }
+.boton { display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; padding: .45rem 1rem; font-weight: 740; text-decoration: none; color: #182312; background: var(--acento); cursor: pointer; }
+.boton:hover:not(:disabled) { filter: brightness(1.13); }
+.secundario { background: transparent; border-color: #7e936d; color: var(--acento); }
+button:disabled, input:disabled { opacity: .55; cursor: default; }
+.mensaje { min-height: 2.5rem; margin: .75rem 0 .5rem; padding: .35rem .6rem; border-radius: .45rem; }
+.mensaje[data-estado="pista"] { background: #25374a; color: #d3e8ff; }
+.mensaje[data-estado="aviso"] { background: #453616; color: #ffe6a4; }
+.mensaje[data-estado="victoria"] { background: #244832; color: #d2ffbe; }
+.mensaje[data-estado="derrota"] { background: #512a30; color: #ffdee1; }
+footer { border-top: 1px solid var(--borde); padding-block: 1.6rem; font-size: .9rem; }
+@media (max-width: 700px) {
+  .portada, .perfil, .rejilla, .juego { grid-template-columns: 1fr; }
+  .portada { gap: 1.6rem; }
+  .retrato { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
